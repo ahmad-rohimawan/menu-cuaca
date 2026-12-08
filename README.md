@@ -53,3 +53,16 @@ npm test
 
 Edit `public/js/menu-data.js`. Setiap item wajib punya `jenis` (`minuman`/`makanan`) dan skor 0-5
 untuk keenam kondisi; test akan gagal jika ada yang kurang.
+
+## Deploy (Cloudflare Workers)
+
+Repo ini terhubung ke Cloudflare Workers Builds. Setiap push ke `main` memicu build otomatis
+yang menyajikan folder `public/` (lihat `wrangler.jsonc`).
+
+Pengaturan build di dashboard Cloudflare (Workers & Pages → `menu-cuaca` → Settings → Builds):
+
+- Deploy command branch produksi (`main`): `npx wrangler deploy`
+- Deploy command branch non-produksi: `npx wrangler preview` (butuh blok `previews` di `wrangler.jsonc`, sudah ada)
+
+Jika deploy command produksi diisi `npx wrangler preview`, build bisa sukses tetapi
+web utama tidak berubah karena yang dibuat hanya versi Preview.
