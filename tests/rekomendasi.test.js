@@ -1,8 +1,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { MENU } = require("../js/menu-data.js");
-const { KONDISI, klasifikasiCuaca, ambilCuaca } = require("../js/cuaca.js");
-const { rekomendasikan } = require("../js/rekomendasi.js");
+const { MENU } = require("../public/js/menu-data.js");
+const { KONDISI, klasifikasiCuaca, ambilCuaca } = require("../public/js/cuaca.js");
+const { rekomendasikan } = require("../public/js/rekomendasi.js");
 
 const SEMUA_KONDISI = Object.keys(KONDISI);
 
